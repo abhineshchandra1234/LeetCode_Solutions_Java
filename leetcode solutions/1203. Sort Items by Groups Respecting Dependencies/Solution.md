@@ -1,32 +1,26 @@
-/**
- * 1203. Sort Items by Groups Respecting Dependencies
- * 
- * Intuition
- * 
- * we will solve this problem using topological sorting
- * Topological sorting returns a order of tasks in which we can excute it, the
- * task which has 0 dependency comes first.
- * The question is asking us to return a list of sorted groups and each group
- * contains list of sorted nodes.
- * we will first construct itemGraph and groupGraph using prev items, prev items
- * are acting as dependencies.
- * then we will obtain topological list for itemGraph and groupGraph
- * Then we will traverse items topological list and add them to proper groups.
- * In this way we will get a sorted list of items for each group
- * Then traverse group list and add items of each group to result
- * This way we are getting a list of sorted groups with sorted items.
- * 
- * Complexity
- * 
- * Time complexity:
- * 
- * O(n^2), topogical sorting, there are n^2 (prev,curr) items
- * 
- * Space complexity:
- * 
- * O(n)
- * 
- */
+# Intuition
+<!-- Describe your first thoughts on how to solve this problem. -->
+- we will solve this problem using topological sorting
+- Topological sorting returns a order of tasks in which we can excute it, the task which has 0 dependency comes first.
+- The question is asking us to return a list of sorted groups and each group contains list of sorted nodes.
+- we will first construct itemGraph and groupGraph using prev items, prev items are acting as dependencies.
+- then we will obtain topological list for itemGraph and groupGraph
+- Then we will traverse items topological list and add them to proper groups. 
+- In this way we will get a sorted list of items for each group
+- Then traverse group list and add items of each group to result
+- This way we are getting a list of sorted groups with sorted items.
+
+# Complexity
+- Time complexity:
+<!-- Add your time complexity here, e.g. $$O(n)$$ -->
+- `O(n^2)`, topogical sorting, there are `n^2` `(prev,curr)` items
+
+- Space complexity:
+<!-- Add your space complexity here, e.g. $$O(n)$$ -->
+- `O(n)`
+
+# Code
+```
 class Solution {
     public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
 
@@ -110,3 +104,4 @@ class Solution {
         return visited.size() == graph.size() ? visited : new ArrayList<>();
     }
 }
+```
